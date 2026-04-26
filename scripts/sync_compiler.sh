@@ -5,8 +5,8 @@
 
 set -e
 
-echo "Fetching updates from origin..."
-git fetch origin main
+echo "Fetching updates from upstream..."
+git fetch upstream main
 
 echo "Merging main into zeroclaw_compiler..."
 # Ensure we are on the correct branch
@@ -16,6 +16,6 @@ if [ "$CURRENT_BRANCH" != "zeroclaw_compiler" ]; then
     git checkout zeroclaw_compiler
 fi
 
-git merge origin/main --no-edit
+git merge upstream/main --no-edit
 
 echo "Sync complete!"
