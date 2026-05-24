@@ -1,0 +1,17 @@
+# Minimal example — just two GPIO pins
+# Compile with: halc examples/simple.hal
+
+device simple {
+
+  gpio LED {
+    pin: PC13
+    direction: output
+    active_low: true
+  }
+
+  gpio BUTTON {
+    pin: PA0
+    direction: input
+    pull: up
+  }
+}

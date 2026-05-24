@@ -1,0 +1,11 @@
+[package]
+name = "blink-rpi"
+version = "0.1.0"
+edition = "2021"
+description = "LED blink demo using zeroclaw-halc generated code — run on Raspberry Pi"
+
+# This is a standalone project; it is NOT a workspace member.
+# Copy the whole blink_rpi/ directory to your Pi and run: cargo run
+
+[dependencies]
+rppal = "0.22"

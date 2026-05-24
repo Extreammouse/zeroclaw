@@ -1,0 +1,50 @@
+# ZeroClaw full hardware description
+# Compile with: halc examples/zeroclaw.hal -o src/hal_init.rs
+
+device zeroclaw {
+
+  servo CLAW_LEFT {
+    pin: PA1
+    pwm_channel: 1
+    range: 0..180
+    frequency_hz: 50
+  }
+
+  servo CLAW_RIGHT {
+    pin: PA2
+    pwm_channel: 2
+    range: 0..180
+    frequency_hz: 50
+  }
+
+  motor DRIVE_LEFT {
+    pwm_pin: PB0
+    dir_pin: PB1
+    pwm_channel: 3
+  }
+
+  motor DRIVE_RIGHT {
+    pwm_pin: PB2
+    dir_pin: PB3
+    pwm_channel: 4
+  }
+
+  sensor IMU {
+    protocol: I2C
+    sda: PB7
+    scl: PB6
+    address: 0x68
+  }
+
+  gpio LED {
+    pin: PC13
+    direction: output
+    active_low: true
+  }
+
+  gpio BUTTON {
+    pin: PA0
+    direction: input
+    pull: up
+  }
+}

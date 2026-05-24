@@ -12953,6 +12953,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "zeroclaw-halc"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "thiserror 2.0.18",
+]
+
+[[package]]
 name = "zeroclaw-macros"
 version = "0.1.0"
 dependencies = [
@@ -13084,6 +13092,7 @@ dependencies = [
  "webpki-roots 1.0.6",
  "which",
  "wiremock",
+ "zeroclaw-halc",
  "zeroclaw-macros",
  "zip",
 ]

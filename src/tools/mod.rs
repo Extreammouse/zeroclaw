@@ -53,6 +53,9 @@ pub mod hardware_board_info;
 pub mod hardware_memory_map;
 #[cfg(feature = "hardware")]
 pub mod hardware_memory_read;
+// HAL DSL compiler tools (always compiled when zeroclaw-halc is available)
+#[cfg(feature = "peripheral-rpi")]
+pub mod halc;
 pub mod http_request;
 pub mod image_gen;
 pub mod image_info;
@@ -154,6 +157,10 @@ pub use hardware_board_info::HardwareBoardInfoTool;
 pub use hardware_memory_map::HardwareMemoryMapTool;
 #[cfg(feature = "hardware")]
 pub use hardware_memory_read::HardwareMemoryReadTool;
+#[cfg(feature = "peripheral-rpi")]
+pub use halc::HalcCompileTool;
+#[cfg(all(feature = "peripheral-rpi", target_os = "linux"))]
+pub use halc::HalcGpioRunTool;
 pub use http_request::HttpRequestTool;
 pub use image_gen::ImageGenTool;
 pub use image_info::ImageInfoTool;
@@ -453,6 +460,14 @@ pub fn all_tools_with_runtime(
         Arc::new(WeatherTool::new()),
         Arc::new(CanvasTool::new(canvas_store.unwrap_or_default())),
     ];
+
+    // HAL DSL compiler — halc_compile (all platforms with peripheral-rpi feature)
+    #[cfg(feature = "peripheral-rpi")]
+    tool_arcs.push(Arc::new(HalcCompileTool));
+
+    // HAL DSL GPIO runner — halc_gpio_run (Linux only, uses rppal directly)
+    #[cfg(all(feature = "peripheral-rpi", target_os = "linux"))]
+    tool_arcs.push(Arc::new(HalcGpioRunTool::new()));
 
     // Register discord_search if discord_history channel is configured
     if root_config.channels_config.discord_history.is_some() {

@@ -1,5 +1,6 @@
 [workspace]
-members = [".", "crates/robot-kit", "crates/aardvark-sys", "crates/zeroclaw-macros", "apps/tauri"]
+members = [".", "crates/robot-kit", "crates/aardvark-sys", "crates/zeroclaw-macros", "crates/zeroclaw-halc", "apps/tauri"]
+exclude = ["crates/zeroclaw-halc/examples/blink_rpi"]
 resolver = "2"
 
 [package]
@@ -236,6 +237,8 @@ wa-rs-tokio-transport = { version = "0.2", optional = true, default-features = f
 [target.'cfg(target_os = "linux")'.dependencies]
 rppal = { version = "0.22", optional = true }
 landlock = { version = "0.4", optional = true }
+# zeroclaw-halc HAL DSL compiler library — wired in via peripheral-rpi feature
+zeroclaw-halc = { path = "crates/zeroclaw-halc", optional = true }
 
 # Unix-specific dependencies (for root check, etc.)
 [target.'cfg(unix)'.dependencies]
@@ -250,7 +253,7 @@ channel-lark = ["dep:prost"]
 channel-feishu = ["channel-lark"]  # Alias for Feishu users (Lark and Feishu are the same platform)
 observability-prometheus = ["dep:prometheus"]
 observability-otel = ["dep:opentelemetry", "dep:opentelemetry_sdk", "dep:opentelemetry-otlp"]
-peripheral-rpi = ["rppal"]
+peripheral-rpi = ["rppal", "dep:zeroclaw-halc"]
 # Browser backend feature alias used by cfg(feature = "browser-native")
 browser-native = ["dep:fantoccini"]
 # Backward-compatible alias for older invocations
